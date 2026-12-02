@@ -1,0 +1,458 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{fontspec}
+
+\setmainfont{times}[
+    Path = fonts/,
+    Extension = .ttf,
+    UprightFont = *,
+    BoldFont = *bd,
+    ItalicFont = *i,
+    BoldItalicFont = *bi
+]
+\usepackage[
+    backend=biber,
+    style=numeric,
+    sorting=none
+]{biblatex}
+
+\addbibresource{references.bib}
+\usepackage{setspace}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{array,tabularx,booktabs,multirow}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{ragged2e}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{enumitem}
+\setlength{\parindent}{0cm}
+\setlength{\parskip}{0pt}
+\linespread{1.}
+\emergencystretch=2em
+\setlength{\footskip}{1.15cm}
+\pagestyle{plain}
+\captionsetup{font=normalsize,labelfont=bf,justification=centering,singlelinecheck=false}
+\setlist[itemize]{leftmargin=1.2cm,itemsep=0pt,topsep=2pt,parsep=0pt}
+
+\newcommand{\chaptertitle}[1]{%
+    \par\vspace{0.15cm}
+    \noindent{\fontsize{16}{19}\selectfont\bfseries #1}\par
+    \vspace*{0.95cm}
+    \addcontentsline{toc}{section}{#1}
+}
+
+\newcommand{\subchaptertitle}[1]{%
+    \par\vspace*{0.75cm}
+    \noindent{\fontsize{14}{17}\selectfont\bfseries #1}\par
+    \vspace*{0.55cm}
+    \addcontentsline{toc}{subsection}{#1}
+}
+
+\newcommand{\smalllabel}[1]{%
+    \par\vspace*{0.05cm}
+    \noindent\textit{#1}\par
+}
+
+\newcommand{\normalparagraph}[1]{%
+    \par
+    \noindent #1\par
+    \vspace{0.15cm}
+}
+
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize,
+    backgroundcolor=\color{gray!5},
+    keywordstyle=\color{blue!65!black}\bfseries,
+    commentstyle=\color{green!40!black}\itshape,
+    stringstyle=\color{orange!65!black},
+    numberstyle=\tiny\color{gray},
+    numbers=left,
+    numbersep=10pt,
+    frame=single,
+    rulecolor=\color{gray!30},
+    frameround=ffff,
+    framesep=8pt,
+    breaklines=true,
+    breakatwhitespace=false,
+    showstringspaces=false,
+    columns=fullflexible,
+    keepspaces=true,
+    tabsize=4,
+    captionpos=b,
+    xleftmargin=1.5em,
+    framexleftmargin=1em
+}
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{0.25cm}
+\begin{tabular}{m{2.4cm} m{8.0cm} m{2.4cm}}
+\centering\includegraphics[width=2.15cm]{images/uni_logo.png} &
+\centering\fontsize{17}{21}\selectfont UNIVERZITET U NIŠU\\[-1mm] ELEKTRONSKI FAKULTET &
+\centering\includegraphics[width=2.15cm]{images/elfak_logo.png}
+\end{tabular}
+\vspace{9cm}
+
+{\fontsize{16}{19}\selectfont\bfseries <NASLOV DIPLOMSKOG RADA STUDENTA>}\\[0.55cm]
+{\fontsize{12}{15}\selectfont Završni / Master / Diplomski rad}\\
+Studijski program: <naziv>\\
+Modul: <naziv>
+
+\vspace{5cm}
+\begin{tabular}{>{\centering\arraybackslash}p{7cm}>{\centering\arraybackslash}p{7cm}}
+Student: & Mentor: \\
+\vspace{0.15cm} <Ime Prezime>, br. ind. <broj> & \vspace{0.15cm} <Prof. / Doc dr Ime Prezime>
+\end{tabular}
+
+\vspace{2.5cm}
+Niš, <mesec> 20xx. godina
+\end{center}
+\newpage
+\thispagestyle{empty}
+\noindent{\fontsize{15}{16}\selectfont{Univerzitet u Nišu\\
+Elektronski Fakultet}}
+
+\vspace{1.30cm}
+\noindent\textbf{<NASLOV DIPLOMSKOG RADA STUDENTA>}
+
+\vspace{0.65cm}
+\noindent\textbf{<NASLOV NA ENGLESKOM>}
+
+\vspace{1.00cm}
+\noindent Završni / Master / Diplomski rad\\
+Studijski program: <naziv>\\
+Modul: <naziv>
+
+\vspace{0.45cm}
+\noindent Student: <Ime Prezime>, br. ind. <broj>
+
+\vspace{0.45cm}
+\noindent Mentor: <Prof. / Doc dr Ime Prezime>
+
+\vspace{0.95cm}
+\noindent\underline{Zadatak:} \textit{<Ovde ide tekst za zadatak ispisan italic stilom.>}
+
+\vspace{2.70cm}
+\normalparagraph{Datum prijave rada: xx.xx.xxxx}
+\normalparagraph{Datum predaje rada: xx.xx.xxxx}
+\normalparagraph{Datum odbrane rada: xx.xx.xxxx}
+
+\vspace{0.65cm}
+
+\normalparagraph{\hspace*{4.8cm}Komisija za ocenu i odbranu:}
+\vspace{0.75cm}
+\noindent\hspace*{4.8cm}\begin{minipage}[t]{9.8cm}
+\rule{9.8cm}{0.4pt}\\[-1pt]
+1. <Prof. / Doc dr Ime Prezime>, Predsednik Komisije
+
+\vspace{1.05cm}
+\rule{9.8cm}{0.4pt}\\[-1pt]
+2. <Prof. / Doc dr Ime Prezime>, Član
+
+\vspace{1.05cm}
+\rule{9.8cm}{0.4pt}\\[-1pt]
+3. <Prof. / Doc dr Ime Prezime>, Član
+\end{minipage}
+\newpage
+\thispagestyle{empty}
+\begin{center}
+NALOV RADA na srpskom jeziku
+
+\vspace{1cm}
+{\fontsize{12pt}{14.4pt}\selectfont\textbf{SAŽETAK}}
+\end{center}
+\vspace{-0.2 cm}
+{\fontsize{10.3pt}{11pt}\selectfont
+\textit{Napomena: Sažetak rada (na srpskom i engleskom) treba da ukratko prikaže master rad kandidata, pri čemu treba izbegavati opšte napomene i fraze. U sažetku treba \textbf{konkretno istaći šta je urađeno u radu, uz pomoć kojih metoda i šta su najvažniji doprinosi rada (praktični, teorijski).} Sažetak rada je približno do oko 500 reči, odnosno do maksimalno 1 stranice A4 formata. Na kraju se daje 4-6 ključnih reči ili izraza u vezi predmeta rada.}
+\par}
+
+\vspace{0.65cm}
+\normalparagraph{\hspace*{1.27cm}Moderni tehnološki procesi zahtevaju složene načine pokretanja i upravljanja višemotornim pogonima. Decentralizovano upravljanje u ovim složenim sistemima ima veoma važnu ulogu zbog potrebe povećanja produktivnosti, kvaliteta i brzine proizvodnje, ekonomičnosti, kao i uštede električne energije. U radu se prvo izlažu načini funkcionalne i mehaničke povezanosti višemotornih pogona u cilju sistematične analize i određivanja optimalne upravljačke konfiguracije. Zatim je definisan pojam decentralizovanog upravljanja i ukazano je na prednosti korišćenja ovog načina upravljanja u odnosu na centralizovano upravljanje. Kao primer jednog višemotornog pogona sa elastičnom mehaničkom vezom pogonskih vratila, koji se najčešće sreću u industriji, opisan je višemotorni pogon sistema za premotavanje. Data je principijelna šema, opisan je način funkcionisanja, a zatim je izvršeno njegovo detaljno matematičko modelovanje. Sistemi za premotavanje imaju veoma značajnu primenu u industriji za proizvodnju i obradu papira, gume, metala, plastičnih folija, tekstila i drugih tankih materijala sa elastičnim svojstvima. Sistemi za premotavanje se generalno sastoje iz istih elemenata, bez obzira na to o kakvim se proizvodima radi. Nezavisno od faze tehnološkog procesa, potrebna je visoka tačnost regulisanja brzine, a u toku proizvodnje potrebna je i visoka tačnost kod regulacije sile zatezanja trake.}
+\normalparagraph{\hspace*{1.27cm}Glavni cilj ovog rada je da se projektuje uspešan upravljački sistem višemotornog pogona sistema za premotavanje. Za ostvarivanje ovog zahteva korišćen je upravljački sistem koji je zasnovan na regulacionim petljama sa PI regulatorima. Podešavanje PI regulatora je veoma intuitivno, jednostavno i prihvaćeno u mnogim aplikacijama. Sa PI regulatorima se može postići zadovoljavajući kompromis u performansama u pogledu brzine odziva sistema, robusnosti i stabilnosti. Na osnovu matematičkog modela višemotornog pogona sistema za premotavanje napravljen je simulacioni model u programskom paketu MATLAB/Simulink i izvršeno je snimanje važnih procesnih veličina pomoću kojih su utvrđena teoretska razmatranja. Sagledavanjem rezultata dobijenih računarskom simulacijom, može se zaključiti da je primenjeni postupak decentralizovanog upravljanja sa PI regulatorima linijskih brzina i sila zatezanja višemotornog pogona sistema za premotavanje veoma efikasan jer se dobijaju zadovoljavajuće performanse i stabilnost sistema, uprkos promeni dinamike tokom procesa premotavanja. Linijske brzine kretanja trake i sile zatezanja trake se regulišu na adekvatan način u unapred dozvoljenom opsegu za vreme rada sistema za premotavanje, što se zahteva tehnološkim procesom.}
+\vspace{0.45cm}
+\normalparagraph{\textbf{Ključne reči:} višemotorni električni pogoni, decentralizovano upravljanje, sistem za premotavanje, PI regulator.}
+\newpage
+\thispagestyle{empty}
+\begin{center}
+MASTER (BACHELOR) THESIS TITLE
+
+\vspace{1cm}
+{\fontsize{12pt}{14.4pt}\selectfont\textbf{ABSTRACT}}
+\end{center}
+\vspace{-0.2 cm}
+{\fontsize{10.3pt}{11pt}\selectfont
+\textit{Napomena: Za ovaj deo rada korisno je uključiti opciju provere pisanja za UK English (Spelling and Grammar) iz Tools menija!}
+\par}
+
+\vspace{0.65cm}
+\normalparagraph{\hspace*{1.27cm}Modern technology processes require complex algorithms for speed and torque control of multi-motor drives. Decentralized control of these complex systems has a very important role because of the need to increase productivity, quality and speed production, cost-effectiveness, and energy savings. In this work are first presented types of functional and mechanical connections between drives within the multi-motor drives in order to systematic analysis and determine the optimal control scheme. Then it is defined the concept of decentralized control and also are pointed out the advantages of using this method of control in relation to centralized control. As an example of multi-motor drives with elastic connection between drives, it is described the multi-motor drive of web winding system. It is given principle scheme, described way of functioning and then is done mathematical modeling of multi-motor drive of web winding system. Multi-motor drive of web winding systems have a very important role in the industry for manufacturing and processing of paper, metal, plastic film, textiles and other thin materials with elastic properties. Web winding systems are generally consisted of the same machine elements in spite of the diversity of the transported products. Regardless of the stage of the technology process, high accuracy of velocity and tension control for web is required.}
+\normalparagraph{\hspace*{1.27cm}The main aim of this work is to design a successful decentralized control system for multi-motor drive of web winding system. For the achievement of this requirement, it was used control system which is based on a control loop with PI controllers. Tuning of PI controllers is very intuitive, simple and accepted in many applications. With PI controllers can be achieved a satisfactory compromise in performance in terms of speed of system response, robustness and stability. Simulation model of multi-motor drive of web winding system it was made in software MATLAB/Simulink based on the mathematical model, and then were done set of simulations. Reviewing the results, obtained by computer simulation, it can be concluded that the applied method of decentralized control with PI controllers of linear speed and tension for multi-motor web winding system is very efficient because the system is stabile, despite the fact of changing dynamics during the winding/unwinding process. Velocities and tensions of web are regulated on adequately way in allowable range during the winding/unwinding process, that is required by technology process.}
+\vspace{0.45cm}
+\normalparagraph{\textbf{Keywords:} multi-motor electrical drives, decentralized control, web winding system, PI controller.}
+\newpage
+\thispagestyle{empty}
+\begin{center}
+{\fontsize{14pt}{14.4pt}\selectfont{SPISAK KORIŠČENIH SKRAĆENICA I OZNAKA}}\\[0.3cm]
+{\fontsize{11pt}{11pt}\selectfont
+\textit{Napomena: ovaj deo nije obavezan}}\\[0.25cm]
+SKRAĆENICE
+\end{center}
+\begin{tabular}{p{2.4cm}p{11.3cm}}
+EMP & \textbf{E}lektromotorni \textbf{P}ogon\\
+EES & \textbf{E}lektroenergetski \textbf{S}istem\\
+DTC & Direktno upravljanje momentom (\textit{\textbf{D}irect \textbf{T}orque \textbf{C}ontrol})\\
+RFO & Orijentacija po polju rotora (\textit{\textbf{R}otor \textbf{F}ield \textbf{O}rientation})\\
+IEEE & Udruženje inženjera elektrotehnike i elektronike (\textit{\textbf{I}nstitute of \textbf{E}lectrical and \textbf{E}lectronics \textbf{E}ngineers})
+\end{tabular}
+\vspace{0.9cm}
+\begin{center}
+OZNAKE
+\end{center}
+\begin{tabular}{p{2.4cm}p{11.3cm}}
+$U_{\mathrm{rms}1/2}$ & efektivna vrednost računata na poluperiodi napona\\ \vspace{-0.2cm}
+$U_{\mathrm{rms}}$ & \vspace{-0.2cm} efektivna vrednost računata na periodi napona 
+\end{tabular}
+\newpage
+\thispagestyle{empty}
+\vspace*{-0.2cm}
+\begin{center}
+{\fontsize{14pt}{16.8pt}\selectfont\textbf{SADRŽAJ}}
+\end{center}
+\vspace{0.5cm}
+
+\makeatletter
+
+% Main chapters
+\renewcommand{\l@section}[2]{%
+    \vspace{0.4cm}
+    {\fontsize{14pt}{16pt}\selectfont
+    \bfseries
+    \@dottedtocline{1}{0em}{2.3em}{#1}{\textbf{#2}}}%
+    \vspace{0.2cm}
+}
+
+% Subchapters
+\renewcommand{\l@subsection}[2]{%
+
+    {\fontsize{12pt}{14pt}\selectfont
+    \normalfont
+    \@dottedtocline{2}{1.5em}{3.5em}{#1}{#2}}%
+}
+\renewcommand{\@dotsep}{0.5}
+\@starttoc{toc}
+
+\makeatother
+
+\endgroup
+
+\newpage
+\setcounter{page}{7}
+\chaptertitle{1. UVOD}
+\normalparagraph{\hspace*{1.27cm}Na samom početku je potrebno skrenuti pažnju da se ocena diplomskog (master) rada formira na osnovu više pokazatelja. Najpre, student dobija ocenu za poznavanje teorijskih osnova koje su potrebne za izradu diplomskog (master) rada. Teorijske osnove treba da obuhvate onaj deo oblasti koji je bitan za temu rada, pri čemu, uobičajeno, teorijske osnove čine uvodni deo diplomskog (master) rada. Prilikom usmene odbrane rada kandidat predstavlja prikaz teorijskih osnova, a ujedno ovaj deo rada može biti i oblast postavljenih pitanja članova komisije za odbranu diplomskog / master rada.}
+\normalparagraph{\hspace*{1.27cm}Središni (glavni deo) diplomskog (master) rada predstavlja demonstracija sposobnosti studenta za primenu stečenih znanja tokom osnovnih, odnosno master studija, pri čemu kao ilustraciju svojih sposobnosti student može koristiti teorijske, simulacione i/ili eksperimentalne metode. Ovaj deo rada predstavlja ključni pokazatelj stečenih sposobnosti i dominantno utiče na ocenjivanje. U toku usmene prezentacije rada student treba da najviše pažnje obrati upravo na ovaj deo rada i istakne sopstvene doprinose i rezultate. Prilikom usmene prezentacije rada i tokom odgovora na pitanja članova komisije, kandidat prikazuje sposobnost jasnog, argumentovanog i širem auditorijumu razumljivog prikaza ostvarenih rezultata. Usmena odbrana takođe utiče na ukupnu ocenu rada. Diplomski, odnosno master rad ocenjuje se brojčano, ocenom u opsegu od 5 do 10, pri čemu se kandidatu dodeljuje i odgovarajući broj ESPB bodova.}
+\normalparagraph{\hspace*{1.27cm}Kako bi studentu bilo lakše da shvati suštinu diplomskog (master) rada, u nastavku ovog poglavlja biće izložen izvod iz akreditacione dokumentacije. Najpre će biti prikazan deo akreditacione dokumentacije koji se odnosi na izradu i odbranu diplomskog rada na osnovnim akademskim studijama (OAS) po akreditaciji iz 2008. godine, a nakon toga biće prikazan akreditacioni dokumenat koji se odnosi na izradu master rada na master akademskim studijama elektroenergetika (Akreditacija 2013).}
+\subchaptertitle{1.1. Teorijske osnove diplomskog (bečelor) rada (Akreditacija 2008)}
+\smalllabel{Cilj:}
+\normalparagraph{Izrada diplomskog rada ima za cilj objedinjavanje, potvrđivanje i praktičnu primenu stečenih znanja tokom studija. Studentu se pruža prilika da demonstrira sposobnost samostalnog izvođenja jednostavnijeg projekta, koji može biti praktičnog, istraživačkog ili teorijsko-metodološkog karaktera. Student takođe stiče iskustvo u prikazu svog rada kroz pisanu formu i usmeno izlaganje tokom odbrane diplomskog rada.}
+\smalllabel{Očekivani ishodi:}
+\normalparagraph{Sposobnost vođenja jednostavnijeg samostalnog projekta, sposobnost formulacije i analize problema, kritičkog osvrta na moguća rešenja, pregleda literature iz date oblasti. Primena stečenih inženjerskih i projektantskih znanja i veština na rešavanje problema, imajući u vidu kompleksnost, troškove, pouzdanost i efikasnost rešenja. Sposobnost pisanja rada u zadatoj formi. Sposobnost jasnog i najširem auditorijumu prihvatljivog obrazloženja urađenog projekta kroz usmenu odbranu diplomskog rada.}
+\smalllabel{Sadržaj:}
+\normalparagraph{Diplomski rad predstavlja \underline{samostalni istraživački, praktični ili teorijsko metodološki} rad studenta usaglašen sa nivoom studija, u kome se on upoznaje sa nekom užom oblašću kroz pregled literature i usvaja metodologiju istraživanja, odnosno projektovanja neophodnu za izradu rada. Kroz izradu rada student primenjuje praktična i teorijska znanja stečena tokom studija. Rad u pisanoj formi po pravilu sadrži uvodno poglavlje, definiciju problema, pregled oblasti i postojećih rešenja, predlog i opis sopstvenog rešenja, zaključak i literaturu. Javna usmena odbrana rada se organizuje pred komisijom od tri člana, od kojih je jedan mentor rada. Tokom usmene odbrane kandidat obrazlaže rezultate svog rada, a zatim odgovara na pitanja članova komisije, čime kandidat demonstrira sposobnost usmene prezentacije projekta.}
+\smalllabel{Metod:}
+\normalparagraph{Uz pomoć mentora iz reda nastavnika, student nastoji što samostalnije rešiti postavljeni zadatak i pripremiti odgovarajuću dokumentaciju i usmenu odbranu. Samostalni rad studenta procenjuje se na 9 ESPB.}
+\subchaptertitle{1.2. Teorijske osnove master rada (Akreditacija 2013)}
+\smalllabel{Cilj:}
+\normalparagraph{Cilj izrade i odbrane master rada je da student pokaže \underline{\textbf{samostalan i kreativan pristup}} u primeni stečenih praktičnih i teorijskih znanja iz odgovarajuće oblasti. Studentu se pruža prilika da demonstrira sposobnost samostalnog rešavanja složenijeg zadatka, koji može biti praktičnog, istraživačkog ili teorijsko-metodološkog karaktera. Student takođe stiče iskustvo u prikazu svog rada kroz pisanu formu i usmeno izlaganje tokom odbrane master rada.}
+\smalllabel{Ishod predmeta:}
+\normalparagraph{Sposobnost vođenja složenijeg samostalnog projekta, sposobnost formulacije i analize problema, kritičkog osvrta na moguća rešenja, pregleda literature iz date oblasti. Primena stečenih inženjerskih i projektantskih znanja i veština na rešavanje problema, imajući u vidu kompleksnost, troškove, pouzdanost i efikasnost rešenja. Sposobnost pisanja rada u zadatoj formi. Sposobnost jasnog i najširem auditorijumu prihvatljivog obrazloženja urađenog projekta kroz usmenu odbranu diplomskog (master) rada.}
+\smalllabel{Sadržaj:}
+\normalparagraph{Master rad predstavlja samostalni istraživački, praktični ili teorijsko metodološki rad studenta, u kome se on upoznaje sa nekom užom oblašću kroz pregled literature koja je predmet master rada. Zatim, usvaja metodologiju istraživanja odnosno projektovanja neophodnu za izradu rada. Kroz izradu rada student primenjuje praktična i teorijska znanja stečena tokom studija. Rad u pisanoj formi po pravilu sadrži uvodno poglavlje, definiciju problema, pregled oblasti i postojećih rešenja, predlog i opis sopstvenog rešenja, zaključak i literaturu. Javna usmena odbrana rada se organizuje pred komisijom od tri člana, od kojih je jedan mentor rada. Procedura prijave rada, određivanja komisije i javne usmene odbrane podleže posebnom pravilniku. Tokom usmene odbrane kandidat obrazlaže rezultate svog rada tokom izlaganja od 30-45 minuta, a zatim odgovara na pitanja članova komisije, čime kandidat demonstrira sposobnost usmene prezentacije projekta.}
+\smalllabel{Metod:}
+\normalparagraph{Uz pomoć mentora iz reda nastavnika, student nastoji da što samostalnije reši postavljeni zadatak i pripremi odgovarajuću dokumentaciju i usmenu odbranu. Samostalni rad studenta vrednuje se sa 15 ESPB. Da bi se izbegle nedoumice u vezi sadržaja i obima diplomskog i master rada izvučeno je nekoliko suštinskih razlika:}
+\begin{itemize}
+\item U \textbf{diplomskom radu}, od studenta se očekuje da pokaže da je ovladao teorijskim znanjima iz konkretne oblasti i da ima sposobnost da ta znanja i praktično primeni.
+\item U \textbf{master radu}, od studenta se očekuje da je ovladao teorijskim znanjima u toj meri da ima sposobnost da kritički sagleda realan problem i proceni mogućnost primene stečenih teorijskih znanja, identifikuje specifičnosti problema i ograničenja raspoloživog teorijskog postupka, te da modifikuje postojeći postupak i definiše originalno rešenje posmatranog problema.
+\item Metode izrade i tehničke prezentacije diplomskog i master rada se suštinski ne razlikuju, osim razlike po obimu i vremenu trajanja izrade rada. Diplomski rad treba da sadrži najmanje 30 stranica teksta formatiranog prema ovom uputstvu, dok master rad treba da sadrži najmanje 40 stranica u istom formatu.
+\end{itemize}
+\normalparagraph{Dakle, suštinska razlika je da li se od studenta očekuje da samo pokaže sposobnost primene naučenog (diplomski/bečelor rad) ili da pokaže kako u potpunosti vlada predmetnom oblašću, te da je sposoban da izvrši kreativno prilagođavanje stečenog znanja konkretnom problemu (master rad).}
+\subchaptertitle{1.3. Organizacija diplomskog (master) rada}
+\normalparagraph{\hspace*{1.27cm}Kandidat u konsultaciji sa mentorom diplomskog (master) rada formira strukturu rada, vodeći računa da poglavlje koje se odnosi na prikaz sopstvenog doprinosa predstavlja centralni deo rada i da shodno tome mora imati najveći udeo u radu. Uobičajeno se u uvodnoj glavi (UVOD) daje kraći prikaz strukture diplomskog (master) rada, kao što će to biti dato narednom pasusu. U uvodnom delu diplomskog (master) rada u jednom pasusu treba ukratko istaći osnovne ciljeve koje kandidat želi da ostvari svojim proučavanjem teme za koju se opredelio (ovo zapravo treba da predstavlja kratak opis onoga o čemu će kandidat pisati u svom radu). Uobičajeno se, na kraju uvodnog dela, navodi sadržaj rada sa kratkim opisom sadržaja pojedinih poglavlja. Preporučuje se da po obimu uvodni deo diplomskog (master) rada ne prelazi 2 stranice formata A4.}
+\normalparagraph{\hspace*{1.27cm}Ovo uputstvo za izradu diplomskih (master) radova ima za cilj da pomogne studentima prilikom izrade diplomskih, odnosno master radova. Da bi se pomoglo studentima u tehničkoj obradi teksta, najpre je prikazana struktura diplomskog (master) rada sa preporukama za formatiranje teksta. Nakon toga, u drugoj glavi dat je kraći prikaz pravilnog korišćenja literature i pisanja preglednog dela rada. U trećoj glavi prikazana je upotreba različitih programa za crtanje grafika i dijagrama. Četvrto poglavlje daje smernice za prikaz doprinosa rada, kako u samom diplomskom radu, tako i tokom usmene odbrane rada. Poslednje poglavlje predstavlja zaključak. Na kraju, u odeljku Literatura dat je popis interesantnih članaka i sadržaja na internetu koji kandidatima mogu pomoći prilikom izrade rada.}
+\newpage
+\chaptertitle{2. PREGLED LITERATURE}
+\normalparagraph{\hspace*{1.27cm}Uobičajeno je da diplomski i master rad sadrže poglavlje u kome se daje pregled oblasti i postojećih rešenja, pri čemu se koristi literatura koja može biti udžbenička (stručne knjige), naučni i stručni članci, patenti, web stranice, katalozi i slično. Pregled literature nikako ne predstavlja kolekciju prevedenih dokumenata (\textit{copy/paste}), već treba da pokaže sposobnost studenta da ume da koristi literaturu i da to svoje znanje ume da na odgovarajući način prikaže. Napomena: saglasno koncepciji pisanja rada i postavljenom zadatku treba formulisati naslove poglavlja (navedeni primeri naslova i podnaslova su samo ilustrativni)!}
+\subchaptertitle{2.1. Pravilno korišćenje izvora informacija – citiranje literature}
+\normalparagraph{\hspace*{1.27cm}Prilikom pisanja diplomskog (master) rada vrlo je bitno pravilno navesti izvore informacija (literaturu), odnosno koristiti uobičajena pravila za citiranje literature, o čemu se detalji mogu naći i na internetu \textbf{Error! Reference source not found..} Postoje različiti načini citiranja literature (reference), pri čemu je u oblasti elektrotehnike uobičajen onaj korišćen u ovom uputstvu. Pravilno citiranje literature podrazumeva najpre korektno navođenje izvora saznanja (referenci) u samom tekstu. Ovo znači da ako kandidat u diplomskom (master) radu koristi specifična znanja (slike, dijagrame, formule, iskaze), onda to \textbf{mora} naglasiti u tekstu tako što će navesti da je to preuzeto iz literature (vidi primere u [1]). Ako se koristi tekst iz literature od reči do reči, osim navođenja citata, preuzeti tekst se mora označiti i navodnicima.}
+\normalparagraph{\hspace*{1.27cm}Reference se navode na kraju rada, u posebnom poglavlju pod naslovom Literatura, pri čemu se same reference sortiraju i numerišu prema redosledu pojavljivanja u tekstu. Reference koje nisu navedene (citirane) u tekstu ne treba navoditi u listi referenci. Brojevi referenci treba da budu na istom nivou kao i tekst reference, unutar četvrtaste zagrade (videti primere u poglavlju Literatura). U svim referencama samo se prezime autora daje puno, a ime se skraćuje na inicijal. Treba navesti imena svih autora; ne koristiti skraćeni zapis “et al”. Ne kombinujte reference; pod jednim brojem može biti samo jedna referenca. Ukoliko postoji URL (web adresa) reference, onda se odgovarajući link može uneti na kraju reference sa navođenjem tačnog datuma kada je pristupljeno URL adresi. Uvek pišite pune naslove referenci (članaka, knjiga, ...). Imena časopisa mogu se skratiti prema uobičajenim pravilima, odnosno preporukama za citiranje koje se mogu naći na stranicama izdavača ili bazama članaka (pogledati primere u IEEE digitalnoj biblioteci \textbf{Error! Reference source not found.}). Primeri navođenja različitih tipova referenci (članci u časopisima, knjige, poglavlja u knjigama, patenti itd.) dati su na kraju ovog uputstva, u poglavlju Literatura \textbf{Error! Reference source not found. - Error! Reference source not found.}}
+\subchaptertitle{2.2. Preporuke za formatiranje teksta}
+\normalparagraph{\hspace*{1.27cm}Za obradu teksta mogu se koristiti različiti softveri (MS Word, LaTeX, OpenOffice, ...). Ovo uputstvo je urađeno uz korišćenje Microsoft Office Word-a verzija 2003. Prilikom formatiranja pojedinih naslova, podnaslova, oznaka tabela i slika, jednačina i teksta treba se pridržavati primera iz ovog dokumenta. U Tabeli 1 date su smernice za tehničko formatiranje teksta diplomskog (master) rada korišćenjem programa za obradu teksta MS Word 2003, a u slučajevima drugih verzija Word-a opcije su vrlo slične.}
+\vspace{0.2cm}
+\noindent\textbf{Tabela 1.} Osnovne preporuke za formatiranje teksta
+
+\vspace{0.15cm}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{|p{3.25cm}|X|}
+\hline
+Veličina papira: & A4 \\ \hline
+Vrsta slova: & Times New Roman, 12 pt, latinica ili ćirilica. \\ \hline
+Razmak između redova: & 1 red – u osnovnom tekstu; 1 red – u citatima datim u posebnom pasusu, fusnotama i bibliografiji. \\ \hline
+Poravnanje teksta: & Sa obe strane (opcija Justified za format paragrafa). \\ \hline
+Pisanje formula: & Formule izvan teksta se pišu centrirano, sa numeracijom uz desnu marginu stranice. U okviru teksta formule se ne numerišu. \\ \hline
+Tabele: & Sa gornje strane tabele piše se natpis Tabela i odgovarajući redni broj iza koga se piše kratak opis tabele. \\ \hline
+Dijagrami, slike: & Ispod slike (poravnanje je centrirano), takođe centrirano piše se oznaka Slika iza koje sledi redni broj, a iza je kraći opis slike (videti primere u tekstu). Dijagrami, odnosno slike u radu se postavljaju po redosledu navođenja u tekstu. \\ \hline
+Margine: & Gornje i donje: 2.5 cm; leva i desna: 2.5 cm (opcija Page Setup/Margins). \\ \hline
+Brojevi stranica: & Arapskim ciframa, dole i na sredini. Broji se od prve unutrašnje stranice rada, ali se stranice navode od prve stranice glavnog teksta. \\ \hline
+Pasusi: & Uvučeni za 1 tab veličine 12.7mm. \\ \hline
+Naslovi i podnaslovi: & Masnim slogom, veličina slova 16p odn. 14p, odvojeni jednim redom od ostatka teksta. Svi naslovi istog reda moraju biti napisani istom veličinom slova; naslovi nižeg reda pišu se manjim slovima nego naslovi višeg reda. Preporuka je da se koriste predefinisani stilovi za formatiranje teksta, kao što je to urađeno u ovom primeru. Poglavlja počinju na novoj strani (to ne važi za odeljke i pododeljke). Stranica se ne može završiti naslovom. \\ \hline
+Fusnote: & U njima se iznosi dodatna, manje važna informacija u vezi sa sadržinom glavnog teksta. Fusnote (primer\textsuperscript{1}) se numerišu kontinuirano tokom rada i označavaju se brojkama veličine fonta 10. Fusnote se mogu lako unositi korišćenjem automatizovanih opcija iz menija Insert/Reference/Footnote... \\ \hline
+Interpunkcija: & Interpunkcija mora biti ispravna. Posle tačke, zapete, dvotačke, tačke i zapete i drugog dela zagrade dolazi prazno slovno mesto; ono dolazi i ispred prvog dela zagrade, ali ne posle prvog dela zagrade ni ispred drugog dela zagrade. Treba paziti na razliku između crte (–), ispred i iza koje obično ide prazno slovno mesto, i crtice (-), ispred i iza koje nikad ne ide prazno slovno mesto. Treba paziti i na navodnike (koji se u srpskom jeziku pišu „“, „”ili »«). Za proveru pravopisa može se koristiti i opcija Spelling and Grammar iz Tools menija. \\ \hline
+\end{tabularx}
+\normalsize
+\vfill
+\noindent\rule{4cm}{0.4pt}\\[-1mm]
+{\footnotesize 1 Ovo je primer korišćenja fusnote u Word-u 2003}
+\newpage
+\chaptertitle{3. TEORIJSKE OSNOVE}
+\normalparagraph{\hspace*{1.27cm}Na osnovu literature i sopstvenih teorijskih razmatranja kandidati najpre daju teorijski osvrt na problem koji rešavaju, pri čemu se obavezno moraju pridržavati pravila citiranja, kako je to već prethodno navedeno. Izuzetak mogu biti dobro poznate jednačine, kao npr. Omov zakon:}
+\begin{equation}
+I=\frac{U}{R},
+\tag{1}
+\end{equation}
+\normalparagraph{što predstavlja dobro poznatu relaciju za koju nije potrebno navoditi izvore, osim u slučaju kada u pisanju želimo da istaknemo istorijsku konotaciju relacija.}
+\subchaptertitle{3.1. Naslov podpoglavlja}
+\normalparagraph{\hspace*{1.27cm}Tekst sa uvučenim prvim redom...}
+\subchaptertitle{3.2. O plagijarizmu}
+\normalparagraph{\hspace*{1.27cm}Poslednjih godina je zahvaljujući intenzivnom razvoju interneta i olakšanoj razmeni informacija i dokumenata, veliki problem postala \textbf{krađa tuđih ideja i pisanih informacija – plagijarizam.} Po definiciji, plagijat je navođenje nečijih reči ili ideja kao sopstvenih. Plagiranje članaka, delova knjiga, radova kolega, izvora sa Interneta itd., namerno ili nenamerno, može imati razne oblike \textbf{Error! Reference source not found., Error! Reference source not found.}:}
+\begin{itemize}
+\item navođenje tuđih ideja i/ili rezultata direktno ili parafrazirajući, bez navođenja izvora (referenciranje);
+\item upotreba tuđih reči ili rečenica, bez navođenja izvora;
+\item “kreativno” prepisivanje tuđih ideja i rezultata, bez navođenja izvora;
+\item prikazivanje tuđih rezultata i ideja kao sopstvenih novih, rešenja i dostignuća.
+\end{itemize}
+\normalparagraph{Treba istaći da je problem plagijarizma vrlo kompleksan i da je danas identifikovano više od 900 različitih modela plagijarizma. Više detalja može se naći na adresi www.plagiarism.org \textbf{Error! Reference source not found..}}
+\par\noindent Primeri plagijata:
+\begin{itemize}
+\item upotreba teksta iz knjiga, časopisa, diplomskih, master i doktorskih radova ili drugih članaka, bez navođenja izvora, bilo da se radi o kopiranju teksta u izvornom obliku (isti jezik) ili da je tekst preveden (primer prevod sa engleskog na srpski);
+\item preuzimanje teksta sa interneta, bez navođenja adrese sajta, saglasno pravilima referenciranja;
+\item preuzimanje delova diplomskih ili master radova drugih studenata sa fakulteta u zemlji i inostranstvu, bez navođenja izvora (literature).
+\end{itemize}
+\thispagestyle{plain}\mbox{}\newpage
+\chaptertitle{4. EKSPERIMENTALNI REZULTATI}
+\normalparagraph{\hspace*{1.27cm}Poželjno je da kandidati pokažu sposobnost korišćenja opreme i uređaja koji su dostupni u laboratorijama Fakulteta i da saglasno zadatku dobijenom od strane mentora sprovedu eksprimentalna ispitivanja. Naravno, eksperimentalna ispitivanja mogu biti sprovedena i u saradnji sa odgovarajućim proizvodno/istraživačkim kompanijama u zemlji i inostranstvu uz poštovanje pretpostavke da se od kandidata zahteva između ostalog i samostalnost u ovom delu diplomskog/master rad.}
+\normalparagraph{\hspace*{1.27cm}Šema veze, simulacioni blok dijagrami i slično formiraju se uz pomoć programa za crtanje (npr. CorelDraw, AutoCad, ... ), kopiranjem simulacionih modela (npr. MATLAB/Simulink), specijalizovanih programa (npr. Eplan, Caddy Electrical), pri čemu se poštuju pravila za navođenje literature ako su slike ili šeme preuzete ili modifikovane iz literature. Slika mora biti jasna, čitljiva, sa natpisima na srpskom jeziku i sa oznakama veličina usaglašenim sa onima u tekstualnom delu rada. Svaka slika u tekstu mora biti numerisana sa kraćim opisom slike u nastavku – vidi primer Slike 4.1.}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.76\textwidth]{images/fig_4_1.jpg}
+\caption*{Slika 4.1. Aktivni ulazni ispravljač sa sinusnim ulaznim strujama, mogućnošću rekuperacije,\\ regulacijom faktora snage i korekcijom propada}
+\end{figure}
+\normalparagraph{\hspace*{1.27cm}Kao ilustraciju ispitivanja studenti mogu koristiti i fotografije eksperimentalnih postojenja. Korisno je da se u delu opisa eksperimenta navede popis korišćene opreme usklađen sa oznakama na šemama veza.}
+\normalparagraph{\hspace*{1.27cm}Najvažniji deo je adekvatna prezentacija dobijenih rezultata. Prikaz rezultata, bilo simulacionih ili eksperimentalnih, može biti tabelaran ili u obliku grafika i dijagrama. Tabele se u tekstu formiraju slično datom uzorku (Tabela 2), direktno iz MS Word-a, dok se grafici najčešće crtaju korišćenjem specijalizovanih softvera (npr. MATLAB, Origin, Graph i slično). Grafici se numerišu na identičan način kao i slike.}
+\newpage
+\vspace{0.15cm}
+\begin{center}\textbf{Tabela 2.} Osetljivost opreme i uređaja na propade napona\end{center}
+\begin{center}
+\begin{tabular}{p{5.3cm}p{3.5cm}p{3.2cm}}
+\toprule
+Oprema & Preostali napon $h$ (\%) & Trajanje propada $t_{sag}$\\
+\midrule
+PLC & 60\% & 260ms\\
+PLC ulazni modul & 55\% & 40ms\\
+Regulisani EMP sa AM i FP & 75\% & 50ms\\
+Relej (naizmenični) & 65\% & 20ms\\
+Pokretač motora & 50\% & 50ms\\
+PC & 60\% & 50ms\\
+\bottomrule
+\end{tabular}
+\end{center}
+\normalparagraph{\hspace*{1.27cm}Na slici 4.2 prikazan je grafik nacrtan korišćenjem programa Origin. Prilikom}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.57\textwidth]{images/fig_4_2.jpg}
+\caption*{Slika 4.2. Ilustracija uticaja propada napona na karakteristike\\ pogona sa V/f upravljanjem}
+\end{figure}
+\normalparagraph{\hspace*{1.27cm}Osim eksperimentalnih rezultata, kandidati u okviru ovog poglavlja mogu prikazati i/ili simulacione rezultate ili neku drugu vrstu rezultata samostalnog rada (samostalna teorijska razmatranja, prikaz softvera, prikaz ispitivanja na terenu, ...).}
+\normalparagraph{\hspace*{1.27cm}Od kandidata se očekuje da prilikom prikaza rezultata ukratko opišu pojavu koju ilustruje prikazani grafik. Tumačenje dobijenih rezultata treba da bude precizno i jasno. U delu rada koji se odnosi na analizu rezultata treba dati komentare dobijenih rezultata, eventualno poređenje rezultata ili poređenje sa rezultatima koji su poznati iz literature.}
+\newpage
+\chaptertitle{5. ZAKLJUČAK}
+\normalparagraph{\hspace*{1.27cm}Zaključak se daje u obliku kratkih i jasnih rečenica koje predstavljaju osvrt na glavne doprinose (rezultate) u diplomskom (master) radu. U zaključku treba istaći potencijalnu primenu dobijenih rezultata. Na kraju zaključka obično se daju smernice za budući rad u vezi teme rada, a imajući u vidu nameru da budući čitaoci rada dobiju dobru osnovu za proširivanje i unapređenje istraživanja.}
+\normalparagraph{\hspace*{1.27cm}Treba voditi računa da zaključak treba da bude koncizan i jasan, bez suvišnih detalja i ponavljanja prethodnih rečenica. Uobičajeno se zaključak piše u obimu do 1 stranice A4 formata.}
+\newpage
+\chaptertitle{LITERATURA}
+\nocite{*}
+\printbibliography[heading=none]
+\vspace{0.25cm}
+\normalparagraph{\textbf{Napomena! Korišćen stil navođenja reference u tekstu i njenog formatiranja u sekciji „LITERATURA“ je IEEE. Detaljnije objašnjenje o pravilima navođenja i formatiranja se nalazi u uputstvu, a preporučeno je korišćenje specijalizovanih web sajtova za formatiranje referenci (kao citationmachine), ili specijalizovanih softvera za navođenje i formatiranje (kao Mendeley).}}
+\newpage
+\chaptertitle{DODATAK 1. Opšte napomene}
+\normalparagraph{1. Diplomski i master rad ne zahtevaju od vas prevođenje tekstova, već podrazumevaju da koristite dobijenu literaturu i kreativno pristupite pisanju rada, dakle bez bukvalnog kopiranja tuđih tekstova. Ako koristite literaturu potrebno je na kraju da navedete naziv literature, a na mestu gde se koristi podatak iz literature (npr. slika, formula, grafik, ...) navedete, tj. citirate literaturu. Postoje različita pravila citiranja, o čemu više detalja možete naći na internetu u članku [1]. Ako nečije reči koristite bez izmena, onda je potrebno da taj deo teksta navedete pod navodnicima “ ”.}
+\normalparagraph{2. Obratite pažnju na znakove interpunkcije, npr. prilikom pisanja složenih rečenica koristite zareze. Kod nabrajanja koristite zapetu ili tačka zarez. Rečenica se obično završava tačkom iza koje obavezno ide razmak, a isto pravilo za razmak važi i posle znakova interpunkcije: , ili ; ili ! ili ?.}
+\normalparagraph{3. Usaglasite oznake na slikama, formulama i u tekstu. Tako npr. oznake U1, U1 U1 nisu oznake za isti napon, već za različite veličine napona.}
+\normalparagraph{4. Obratite pažnju na crtanje slika. Slike, odnosno dijagrami i grafici moraju biti čitljivi, sa označenim veličinama i mernim jedinicama na osama grafika, pri čemu i relativne jedinice (engl. per unit) takođe predstavljaju jedinice mere. Sve oznake i komentari na slikama moraju biti na srpskom jeziku, osim u slučajevima kada je pojam nemoguće prevesti, pa se koristi originalna engleska notacija.}
+\normalparagraph{5. Ako se u radu koristi označavanje jednačina, obratite pažnju da oznake u tekstu budu usaglašene sa onima koji se koriste za oznake jednačina. Dobar primer je oznaka jednačine (D.1) koja je navedena u testu ispod.}
+\begin{equation*}
+p = u_a i_a + u_b i_b + u_c i_c \tag{D.1}
+\end{equation*}
+\normalparagraph{6. Koristite stečena znanja i pokušajte da uskladite pojmove iz dobijene literature sa do sada usvojenim znanjima. Ovo je posebno bitno u slučajevima kada koristite literaturu na stranom jeziku kao izvornu. U slučaju kada ste nesigurni u vezi značenja pojmova na stranom jeziku konsultujte mentora i/ili koristite izvorni pojam na stranom jeziku označen italic fontom u tekstu.}
+\newpage
+\chaptertitle{DODATAK 2. KOD PYTHON PROGRAMA}
+\begin{lstlisting}[language=Python]
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Generate a sample signal
+sampling_rate = 1000
+duration = 1.0
+time = np.linspace(0, duration, sampling_rate)
+
+# Create a signal with two frequency components
+frequency_1 = 10
+frequency_2 = 50
+
+signal = np.sin(2 * np.pi * frequency_1 * time)
+noise = 0.2 * np.sin(2 * np.pi * frequency_2 * time)
+noisy_signal = signal + noise
+
+# Calculate basic signal statistics
+def calculate_statistics(data):
+    mean_value = np.mean(data)
+    maximum = np.max(data)
+    minimum = np.min(data)
+    standard_deviation = np.std(data)
+
+    return mean_value, maximum, minimum, standard_deviation
+
+# Display the calculated statistics
+stats = calculate_statistics(noisy_signal)
+
+# Calculate signal energy
+energy = np.sum(noisy_signal ** 2)
+print(f"Signal energy: {energy:.4f}")
+
+# Apply a simple threshold operation
+threshold = 0.5
+filtered_signal = np.zeros(len(noisy_signal))
+
+for index in range(len(noisy_signal)):
+    if abs(noisy_signal[index]) > threshold:
+        filtered_signal[index] = noisy_signal[index]
+
+# Plot the original and processed signals
+plt.figure(figsize=(10, 5))
+plt.plot(time, noisy_signal, label="Original signal")
+plt.plot(time, filtered_signal, label="Filtered signal")
+
+plt.xlabel("Time (s)")
+plt.ylabel("Amplitude")
+plt.title("Signal Processing Example")
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.show()
+\end{lstlisting}
+\end{document}
